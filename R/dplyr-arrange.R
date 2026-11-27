@@ -1,11 +1,14 @@
 rng_arrange <- function(.data, dots) {
+  if (length(dots) == 0L) {
+    return(.data)
+  }
   rng_os <- overscope_ranges(.data)
   rng_list <- lapply(dots, rlang::eval_tidy, data = rng_os)
 
   if (length(rng_list) == 1L) {
     idx <- order(rng_list[[1]])
   } else {
-    idx <- Reduce(order, rng_list)
+    idx <- do.call(order, rng_list)
   }
   .data[idx, ]
 }
